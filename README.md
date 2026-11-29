@@ -66,8 +66,8 @@ DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=findit
-DB_USERNAME=root
-DB_PASSWORD=
+DB_USERNAME="username_kamu"
+DB_PASSWORD="password_kamu"
 ```
 
 Sesuaikan username dan password dengan konfigurasi MySQL di perangkat masing-masing.
