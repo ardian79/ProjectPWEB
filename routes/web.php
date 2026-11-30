@@ -55,5 +55,4 @@ Route::middleware('auth')->group(function () {
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
 });
 
-// SEMENTARA: hapus saat modul lain digabung
-require __DIR__.'/stubs-modul1.php';
+
