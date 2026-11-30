@@ -1,9 +1,13 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+<<<<<<< HEAD
 use App\Http\Controllers\BarangTemuanController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
+=======
+use App\Http\Controllers\DashboardController;
+>>>>>>> 8ae673d6a8b3dd7d7800a2a0491a0460a7d0d0a7
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KlaimController;
 use App\Http\Controllers\LaporanController;
@@ -12,8 +16,11 @@ use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 
+<<<<<<< HEAD
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+=======
+>>>>>>> 8ae673d6a8b3dd7d7800a2a0491a0460a7d0d0a7
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -21,12 +28,15 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 });
 
+<<<<<<< HEAD
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
 });
 
+=======
+>>>>>>> 8ae673d6a8b3dd7d7800a2a0491a0460a7d0d0a7
 Route::prefix('mahasiswa')->name('mahasiswa.')->middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/laporan', [LaporanKehilanganController::class, 'indexMahasiswa'])->name('laporan.index');
     Route::post('/laporan', [LaporanKehilanganController::class, 'store'])->name('laporan.store');
@@ -54,8 +64,25 @@ Route::prefix('petugas')->name('petugas.')->middleware(['auth', 'role:petugas'])
     Route::patch('/verifikasi-klaim/{klaim}/tolak', [KlaimController::class, 'tolak'])->name('verifikasi-klaim.tolak');
     Route::patch('/verifikasi-klaim/{klaim}/selesai', [KlaimController::class, 'selesai'])->name('verifikasi-klaim.selesai');
 
+<<<<<<< HEAD
     Route::get('/pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
     Route::patch('/pengguna/{user}/toggle-status', [PenggunaController::class, 'toggleStatus'])->name('pengguna.toggle-status');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+=======
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+
+    Route::resource('kategori', KategoriController::class)->except(['show']);
+
+    Route::get('/pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
+    Route::patch('/pengguna/{user}/toggle-status', [PenggunaController::class, 'toggleStatus'])->name('pengguna.toggle-status');
+>>>>>>> 8ae673d6a8b3dd7d7800a2a0491a0460a7d0d0a7
 });
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
+});
+
+
