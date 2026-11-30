@@ -12,9 +12,11 @@ class KategoriController extends Controller
      */
     public function index()
     {
-        $kategori = Kategori::withCount(['barangTemuan', 'laporanKehilangan'])
-            ->orderBy('nama_kategori')
-            ->get();
+        // TODO-MERGE: aktifkan withCount setelah model BarangTemuan & LaporanKehilangan digabung
+        // $kategori = Kategori::withCount(['barangTemuan', 'laporanKehilangan'])
+        //     ->orderBy('nama_kategori')
+        //     ->get();
+        $kategori = Kategori::orderBy('nama_kategori')->get();
 
         return view('petugas.kategori.index', compact('kategori'));
     }
@@ -78,9 +80,10 @@ class KategoriController extends Controller
      */
     public function destroy(Kategori $kategori)
     {
-        if ($kategori->barangTemuan()->exists() || $kategori->laporanKehilangan()->exists()) {
-            return back()->with('error', 'Kategori tidak dapat dihapus karena masih digunakan.');
-        }
+        // TODO-MERGE: aktifkan pengecekan ini setelah modul lain digabung
+        // if ($kategori->barangTemuan()->exists() || $kategori->laporanKehilangan()->exists()) {
+        //     return back()->with('error', 'Kategori tidak dapat dihapus karena masih digunakan.');
+        // }
 
         $kategori->delete();
 

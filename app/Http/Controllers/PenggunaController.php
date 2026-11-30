@@ -9,8 +9,8 @@ class PenggunaController extends Controller
 {
     public function index(Request $request)
     {
-        $query = User::where('role', 'mahasiswa')
-            ->withCount(['laporanKehilangan', 'klaim']);
+        // TODO-MERGE: tambahkan ->withCount(['laporanKehilangan', 'klaim']) setelah Modul 2 & 4 digabung
+        $query = User::where('role', 'mahasiswa');
 
         if ($request->filled('search')) {
             $search = $request->search;

@@ -36,10 +36,11 @@
                                 <tr class="transition-colors duration-150 hover:bg-[#f7f8fb]">
                                     <td class="px-5 py-4 tabular-nums text-ink-muted">{{ $index + 1 }}</td>
                                     <td class="px-5 py-4 font-medium text-ink">{{ $item->nama_kategori }}</td>
+                                    {{-- TODO-MERGE: hapus "?? 0" setelah withCount di KategoriController diaktifkan --}}
                                     <td class="px-5 py-4 text-center tabular-nums text-[#3d4b60]">
-                                        {{ $item->barang_temuan_count }}</td>
+                                        {{ $item->barang_temuan_count ?? 0 }}</td>
                                     <td class="px-5 py-4 text-center tabular-nums text-[#3d4b60]">
-                                        {{ $item->laporan_kehilangan_count }}</td>
+                                        {{ $item->laporan_kehilangan_count ?? 0 }}</td>
                                     <td class="px-5 py-4">
                                         <div class="flex items-center justify-center gap-1.5">
                                             <a href="{{ route('petugas.kategori.edit', $item) }}" title="Edit"

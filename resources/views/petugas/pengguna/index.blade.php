@@ -88,8 +88,9 @@
                                             <span class="text-ink-muted">{{ $item->no_hp ?? '-' }}</span>
                                         @endif
                                     </td>
+                                    {{-- TODO-MERGE: hapus "?? 0" setelah withCount di PenggunaController diaktifkan --}}
                                     <td class="whitespace-nowrap px-5 py-4 text-center text-xs tabular-nums text-ink-muted">
-                                        {{ $item->laporan_kehilangan_count }} laporan · {{ $item->klaim_count }} klaim
+                                        {{ $item->laporan_kehilangan_count ?? 0 }} laporan · {{ $item->klaim_count ?? 0 }} klaim
                                     </td>
                                     <td class="whitespace-nowrap px-5 py-4 text-center">
                                         <span
