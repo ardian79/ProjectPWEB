@@ -65,7 +65,7 @@
                 <select name="kategori_id"
                     class="w-full rounded-xl border border-[#d7dde7] bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors duration-150 focus:border-ink-navy focus:ring-4 focus:ring-ink-navy/10">
                     <option value="">Semua Kategori</option>
-                    @foreach ($kategoris as$kat)
+                    @foreach ($kategoris as $kat)
                         <option value="{{ $kat->id }}" @selected(request('kategori_id') == $kat->id)>
                             {{ $kat->nama_kategori }}
                         </option>
@@ -88,7 +88,7 @@
             </div>
         @else
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                @foreach ($barangTemuan as$item)
+                @foreach ($barangTemuan as $item)
                     <div class="group flex flex-col overflow-hidden rounded-2xl border border-[#e7ebf2] bg-white transition duration-200 hover:-translate-y-0.5 hover:border-[#cfd6e2] hover:shadow-card">
                         <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#f3f5f8]">
                             <img src="{{ asset('storage/' . $item->foto_barang) }}" alt="{{ $item->nama_barang }}"
