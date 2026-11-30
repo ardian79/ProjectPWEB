@@ -4,9 +4,17 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Milik Modul 3, diganti HomeController saat digabung.
+// Milik Modul 3
 Route::view('/', 'home-sementara')->name('home');
 
-// Milik Modul 1 sendiri: hapus dua baris ini di Commit 5 (saat AuthController masuk).
-Route::get('/login', fn () => 'Halaman login (sementara)')->name('login');
-Route::get('/register', fn () => 'Halaman daftar (sementara)')->name('register');
+Route::middleware('auth')->group(function () {
+    // Milik Modul 2
+    Route::get('/petugas/dashboard', fn () => 'Dashboard petugas (sementara)')->name('petugas.dashboard');
+    Route::get('/mahasiswa/laporan', fn () => 'Laporan saya (sementara)')->name('mahasiswa.laporan.index');
+
+    // Milik Modul 4
+    Route::get('/mahasiswa/klaim', fn () => 'Klaim saya (sementara)')->name('mahasiswa.klaim.index');
+
+    // Milik Modul 1: hapus baris ini di Commit 7
+    Route::get('/profil', fn () => 'Profil (sementara)')->name('profil.edit');
+});
