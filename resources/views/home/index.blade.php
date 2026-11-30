@@ -54,7 +54,7 @@
         </div>
 
         {{-- Filter & Pencarian --}}
-        <form id="katalog-temuan" method="GET" action="{{ route('landing') }}"
+        <form id="katalog-temuan" method="GET" action="{{ route('home') }}"
             class="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#e7ebf2] bg-white p-4 sm:grid-cols-12">
             <div class="sm:col-span-6">
                 <input type="text" name="search" value="{{ request('search') }}"

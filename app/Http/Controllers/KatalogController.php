@@ -30,7 +30,7 @@ class KatalogController extends Controller
         $barangTemuan =$query->paginate(12)->withQueryString();
         $kategoris = Kategori::orderBy('nama_kategori')->get();$totalTersedia = BarangTemuan::where('status', 'tersedia')->count();
 
-        return view('landing.index', compact('barangTemuan', 'kategoris', 'totalTersedia'));
+        return view('home.index', compact('barangTemuan', 'kategoris', 'totalTersedia'));
     }
 
     public function show($id)
