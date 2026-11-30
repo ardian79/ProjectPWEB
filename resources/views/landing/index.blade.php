@@ -10,19 +10,27 @@
             <p class="lead text-muted mb-3">
                 Cek katalog barang temuan yang diamankan di Pos Keamanan Utama UNEJ. Saat ini tersedia <strong>{{ $totalTersedia }}</strong> barang yang menunggu diambil pemiliknya.
             </p>
+            <div class="d-flex flex-wrap gap-2 mb-3 mb-lg-0">
+                <a href="{{ route('mahasiswa.laporan.index') }}" class="btn btn-success">
+                    + Buat Laporan Kehilangan
+                </a>
+                <a href="#katalog-temuan" class="btn btn-outline-secondary">
+                    Lihat Katalog Temuan
+                </a>
+            </div>
         </div>
         <div class="col-lg-4 bg-light p-3 rounded border">
             <h6 class="fw-bold mb-2">Cara Kerja Singkat:</h6>
             <ol class="small text-muted mb-0 ps-3">
                 <li>Cari barang pada katalog di bawah ini.</li>
-                <li>Buka detail barang untuk mencocokkan ciri-ciri.</li>
+                <li>Jika belum ditemukan, buat laporan kehilangan pada tombol di samping.</li>
                 <li>Ajukan klaim (Mahasiswa) atau hubungi Pos Keamanan via WhatsApp (Non-UNEJ).</li>
             </ol>
         </div>
     </div>
 </div>
 
-<form method="GET" action="{{ route('landing') }}" class="row g-2 mb-4">
+<form id="katalog-temuan" method="GET" action="{{ route('landing') }}" class="row g-2 mb-4">
     <div class="col-md-6">
         <input type="text" name="search" class="form-control" placeholder="Cari nama barang, lokasi ditemukan, atau deskripsi..." value="{{ request('search') }}">
     </div>

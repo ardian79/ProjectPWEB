@@ -10,9 +10,27 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{{ route('landing') }}">🔍 FindIt UNEJ</a>
-            <div class="navbar-nav ms-auto gap-2">
-                <a class="nav-link {{ request()->routeIs('landing') ? 'active fw-semibold' : '' }}" href="{{ route('landing') }}">Katalog Temuan</a>
-                <a class="nav-link {{ request()->routeIs('petugas.*') ? 'active fw-semibold' : '' }}" href="{{ route('petugas.barang-temuan.index') }}">Panel Petugas (Test)</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto gap-1">
+                    <a class="nav-link {{ request()->routeIs('landing') ? 'active fw-semibold' : '' }}" href="{{ route('landing') }}">
+                        Katalog Temuan
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('mahasiswa.laporan.*') ? 'active fw-semibold' : '' }}" href="{{ route('mahasiswa.laporan.index') }}">
+                        Laporan Kehilangan Saya
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('petugas.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('petugas.dashboard') }}">
+                        Dashboard Petugas
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('petugas.laporan-kehilangan.*') ? 'active fw-semibold' : '' }}" href="{{ route('petugas.laporan-kehilangan.index') }}">
+                        Kelola Laporan
+                    </a>
+                    <a class="nav-link {{ request()->routeIs('petugas.barang-temuan.*') ? 'active fw-semibold' : '' }}" href="{{ route('petugas.barang-temuan.index') }}">
+                        Kelola Temuan
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
