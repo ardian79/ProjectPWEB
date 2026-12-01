@@ -13,6 +13,7 @@ Route::get('/', function () {
 Route::prefix('mahasiswa')->name('mahasiswa.')->middleware(['auth', 'role:mahasiswa'])->group(function () {
     Route::get('/klaim', [KlaimController::class, 'indexMahasiswa'])->name('klaim.index');
     Route::post('/klaim/{barangTemuan}', [KlaimController::class, 'store'])->name('klaim.store');
+    Route::delete('/klaim/{klaim}', [KlaimController::class, 'destroyMahasiswa'])->name('klaim.destroy');
 });
 
 // Route Verifikasi Klaim dan Laporan Petugas
