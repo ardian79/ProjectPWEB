@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             KategoriSeeder::class,
             PenggunaSeeder::class,
             LaporanKehilanganSeeder::class,
+            KlaimSeeder::class,
         ]);
     }
 }
