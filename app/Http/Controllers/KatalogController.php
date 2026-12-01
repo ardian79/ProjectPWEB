@@ -15,20 +15,21 @@ class KatalogController extends Controller
             ->latest('id');
 
         if ($request->filled('search')) {
-            $search =$request->search;
+            $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('nama_barang', 'like', "\%{$search}%")
-                  ->orWhere('lokasi_ditemukan', 'like', "%{$search}%")
-                  ->orWhere('deskripsi', 'like', "%{$search}%");
+                    ->orWhere('lokasi_ditemukan', 'like', "%{$search}%")
+                    ->orWhere('deskripsi', 'like', "%{$search}%");
             });
         }
 
         if ($request->filled('kategori_id')) {
-            $query->where('kategori_id',$request->kategori_id);
+            $query->where('kategori_id', $request->kategori_id);
         }
 
-        $barangTemuan =$query->paginate(12)->withQueryString();
-        $kategoris = Kategori::orderBy('nama_kategori')->get();$totalTersedia = BarangTemuan::where('status', 'tersedia')->count();
+        $barangTemuan = $query->paginate(12)->withQueryString();
+        $kategoris = Kategori::orderBy('nama_kategori')->get();
+        $totalTersedia = BarangTemuan::where('status', 'tersedia')->count();
 
         return view('home.index', compact('barangTemuan', 'kategoris', 'totalTersedia'));
     }
