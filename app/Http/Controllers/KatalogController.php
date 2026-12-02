@@ -41,7 +41,7 @@ class KatalogController extends Controller
             $query->where('kategori_id', $request->kategori_id);
         }
 
-        $items = $query->paginate(6)->withQueryString();
+        $items = $query->paginate(3)->withQueryString();
 
         if ($isHilang) {
             $items->getCollection()->transform(function ($item) {
