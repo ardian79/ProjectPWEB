@@ -4,7 +4,7 @@
 
 @section('content')
     <section id="beranda"
-        class="relative isolate -mt-17 flex min-h-screen scroll-mt-0 items-center overflow-hidden bg-ink-deep text-ink contain-[layout_paint]">
+        class="relative isolate -mt-17 flex min-h-screen scroll-mt-0 items-center overflow-hidden bg-ink-deep text-white contain-[layout_paint]">
         <img src="{{ asset('images/banner-unej.webp') }}" alt="Layanan Lost & Found Universitas Jember" width="1920"
             height="1080" fetchpriority="high" decoding="async" class="fi-hero-bg absolute inset-0 h-full w-full object-cover">
         <div class="absolute inset-0 bg-linear-to-b from-ink-deep/75 via-ink-deep/65 to-ink-deep/85"></div>
@@ -15,7 +15,7 @@
                 class="fi-hero-in fi-hero-in-1 max-w-3xl font-heading text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[56px]">
                 Temukan Kembali Barang Berharga Anda di UNEJ
             </h1>
-            <p class="fi-hero-in fi-hero-in-2 mx-auto mt-5 max-w-2xl text-sm leading-7 text-ink/85 sm:text-base">
+            <p class="fi-hero-in fi-hero-in-2 mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/85 sm:text-base">
                 Layanan resmi untuk melaporkan kehilangan dan menemukan barang temuan secara&nbsp;terverifikasi.
             </p>
             <div
