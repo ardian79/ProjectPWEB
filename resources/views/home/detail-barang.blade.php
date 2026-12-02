@@ -5,7 +5,7 @@
 @section('content')
     <div class="mx-auto max-w-290 px-4 py-8 sm:px-6 lg:px-8">
         <div class="mb-5">
-            <a href="{{ route('landing') }}"
+            <a href="{{ route('home') }}"
                 class="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink">
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
